@@ -98,6 +98,18 @@ const Login = () => {
         
         const redirectPath = role === "patient" ? "/patient/dashboard" : "/doctor/dashboard";
         navigate(redirectPath);
+      // Store token and user data from response
+      if (response.data?.token) {
+        localStorage.setItem("token", response.data.token);
+        localStorage.setItem("role", role);
+        
+        // Redirect based on role after successful login
+        const redirectPath = role === "patient" ? "/patient/dashboard" : "/doctor/dashboard";
+        
+        // Small delay to ensure token is stored before navigation
+        setTimeout(() => {
+          navigate(redirectPath);
+        }, 100);
       }
     } catch (err) {
       setError(
@@ -158,6 +170,9 @@ const Login = () => {
       if (response.data?.user) {
         localStorage.setItem("role", role);
         localStorage.setItem("userName", response.data.user.name);
+      // Store token from backend response in localStorage
+      if (response.data?.token) {
+        localStorage.setItem("token", response.data.token);
       }
 
       setSuccess("Registration successful! Redirecting to dashboard...");
@@ -165,6 +180,10 @@ const Login = () => {
       setTimeout(() => {
         const redirectPath =
           role === "patient" ? "/patient/dashboard" : "/doctor/dashboard";
+      // Auto-redirect after successful registration
+      setTimeout(() => {
+        const redirectPath =
+          role === "patient" ? "/patients/dashboard" : "/doctors/dashboard";
         navigate(redirectPath);
       }, 1500);
     } catch (err) {
@@ -187,6 +206,10 @@ const Login = () => {
           localStorage.removeItem("role");
           localStorage.removeItem("userName");
         });
+    const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role");
+    if (token && role) {
+      navigate(`/${role}/dashboard`);
     }
   }, [navigate]);
 

@@ -65,6 +65,7 @@ const Navbar = () => {
       localStorage.removeItem('role');
       localStorage.removeItem('userName');
       
+      // Show success message first
       setSnackbar({
         open: true,
         message: 'Successfully logged out',
@@ -86,6 +87,24 @@ const Navbar = () => {
       });
       
       setTimeout(() => navigate('/login'), 1000);
+      // Wait for the message to be shown to the user
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      // Clear local storage and navigate
+      localStorage.removeItem('token');
+      localStorage.removeItem('role');
+      localStorage.removeItem('userName');
+      
+      // Navigate to login
+      navigate('/login');
+      
+    } catch (error) {
+      console.error('Logout error:', error);
+      setSnackbar({
+        open: true,
+        message: 'Error during logout',
+        severity: 'error'
+      });
     }
   }, [navigate]);
 
